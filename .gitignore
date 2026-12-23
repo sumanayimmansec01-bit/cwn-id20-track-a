@@ -14,3 +14,7 @@ vast_state*.json
 test-results/
 playwright-report/
 .DS_Store
+hw/app/logs/*
+!hw/app/logs/.gitkeep
+hw/results/serving/loadgen_raw.jsonl
+hw/results/serving/nginx_access.log
