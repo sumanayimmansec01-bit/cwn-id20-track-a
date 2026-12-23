@@ -1,0 +1,5 @@
+{"track":"a","name":"CoolerCheck","tag":"hw-20a-b03s6e","port":3430,"redline":600,"ok":"a9_f7_s5","alert":"a3_f3_s3","invalid":"a0_f0_s0",
+"rules":[["TC-R1-1","a3_f3_s3","ALERT","T 9","BR-R1"],["TC-R1-2","a4_f3_s3","WARN","T 10","BR-R1"],["TC-R1-3","a5_f3_s3","WARN","T 11","BR-R1"],["TC-R1-4","a7_f6_s6","WARN","T 19","BR-R1"],["TC-R1-5","a8_f6_s6","OK","T 20","BR-R1"],["TC-R1-6","a9_f6_s6","OK","T 21","BR-R1"],
+["TC-R2-1","a12_f12_s0","ALERT","N 0","BR-R2"],["TC-R3-1","a12_f12_s1","WARN","N 1","BR-R3 BR-R2"],["TC-R3-2","a12_f12_s2","WARN","N 2","BR-R3 BR-R2"],["TC-R3-3","a12_f12_s3","OK","N 3","BR-R3"],["TC-R3-4","a12_f12_s4","OK","N 4","BR-R3"],
+["TC-R4-1","a0_f0_s0","INVALID","T 0","BR-R4"],["TC-R4-2","a1_f0_s0","ALERT","T 1","BR-R4"],["TC-R4-3","a1_f1_s0","ALERT","T 2","BR-R4"],["TC-R4-4","a20_f18_s6","OK","T 44","BR-R4"],["TC-R4-5","a20_f19_s6","OK","T 45","BR-R4"],["TC-R4-6","a20_f20_s6","INVALID","T 46","BR-R4"],
+["TC-PRI-1","a0_f0_s0_p","INVALID","R2 ชน R4","BR-G7"],["TC-PRI-2","a30_f15_s1","INVALID","T 46 N 1","BR-G7"],["TC-MOCK-1","cooler","OK","ชื่อไม่ตรงรูปแบบ","FR-17"]]}

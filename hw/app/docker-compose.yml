@@ -1,0 +1,79 @@
+# CoolerCheck โหมดจำลอง: cp .env.example .env && docker compose up -d --build → http://127.0.0.1:3430
+services:
+  web:
+    build: ./web
+    restart: unless-stopped
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-0}
+      TEST_KEY: ${TEST_KEY:-}
+      BUG_MODE: ${BUG_MODE:-0}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-20a-b03s6e}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-}
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+      UPSTREAM_STATS_URL: ${UPSTREAM_STATS_URL:-}
+      INSTANCE_ID: ${INSTANCE_ID:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      DATABASE_URL: postgres://coolercheck:coolercheck@db:5432/coolercheck
+      GIT_DIR: /repo/.git
+    ports:
+      - "127.0.0.1:3430:3430"
+    volumes:
+      - ../../.git:/repo/.git:ro   # build-stamp อ่าน commit (ไม่มี = unknown)
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: coolercheck
+      POSTGRES_PASSWORD: coolercheck
+      POSTGRES_DB: coolercheck
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coolercheck -d coolercheck"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  nginx:   # ไม่เปิดพอร์ตบน host · web เรียกผ่านเครือข่ายของ compose
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-}
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/apikey.conf.template:/etc/nginx/templates/apikey.conf.template:ro
+      - ./logs:/var/log/nginx
+    depends_on:
+      mock-ai-0:
+        condition: service_healthy
+      mock-ai-1:
+        condition: service_healthy
+
+  mock-ai-0:
+    build: ./mock-ai
+    restart: unless-stopped
+    environment:
+      PORT: 8101
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    healthcheck: &mockhc
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mock-ai-1:
+    build: ./mock-ai
+    restart: unless-stopped
+    environment:
+      PORT: 8201
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    healthcheck: *mockhc
+
+volumes:
+  pgdata:

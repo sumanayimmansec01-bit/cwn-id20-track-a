@@ -1,0 +1,5 @@
+# สร้างเป็น /etc/nginx/conf.d/apikey.conf ตอนเปิด container (envsubst แทนเฉพาะ AI_API_KEY)
+map $http_authorization $hw_key_ok {
+  default 0;
+  "Bearer ${AI_API_KEY}" 1;
+}
